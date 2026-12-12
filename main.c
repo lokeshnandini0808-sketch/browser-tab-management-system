@@ -31,7 +31,7 @@ void openTab()
 {
     struct Tab *newTab;
 
-    // Step 1: Allocate memory
+    
     newTab = (struct Tab *)malloc(sizeof(struct Tab));
 
     if (newTab == NULL)
@@ -40,21 +40,21 @@ void openTab()
         return;
     }
 
-    // Step 2: Generate unique ID
+    
     newTab->id = nextTabId++;
 
-    // Step 3: Take website details
+    
     printf("Enter website title: ");
     scanf(" %49[^\n]", newTab->title);
 
     printf("Enter website URL: ");
     scanf(" %99[^\n]", newTab->url);
 
-    // Step 4: Initialize pointers
+    
     newTab->prev = NULL;
     newTab->next = NULL;
 
-    // Step 5: Insert into Doubly Linked List
+
     if (head == NULL)
     {
         head = tail = newTab;
@@ -66,7 +66,7 @@ void openTab()
         tail = newTab;
     }
 
-    // Step 6: Make it the active tab
+    
     current = newTab;
 
     printf("\nTab opened successfully!\n");
@@ -78,7 +78,7 @@ void displayTabs()
 {
     struct Tab *temp = head;
 
-    // Check if list is empty
+    
     if (head == NULL)
     {
         printf("\nNo tabs are currently open!\n");
@@ -87,7 +87,7 @@ void displayTabs()
 
     printf("\n========== OPEN BROWSER TABS ==========\n");
 
-    // Traverse the linked list
+
     while (temp != NULL)
     {
         printf("\nTab ID: %d", temp->id);
@@ -188,7 +188,7 @@ void closeTab()
         return;
     }
 
-    // Create stack node
+    
     newNode = (struct StackNode *)malloc(sizeof(struct StackNode));
 
     if (newNode == NULL)
@@ -197,16 +197,16 @@ void closeTab()
         return;
     }
 
-    // Copy tab information into stack
+    
     newNode->id = temp->id;
     strcpy(newNode->title, temp->title);
     strcpy(newNode->url, temp->url);
 
-    // PUSH into stack
+    
     newNode->next = top;
     top = newNode;
 
-    // Remove from Doubly Linked List
+    
     if (temp->prev != NULL)
         temp->prev->next = temp->next;
     else
@@ -217,7 +217,7 @@ void closeTab()
     else
         tail = temp->prev;
 
-    // Update current tab
+    
     if (temp->next != NULL)
         current = temp->next;
     else
@@ -234,17 +234,17 @@ void restoreTab()
     struct StackNode *temp;
     struct Tab *newTab;
 
-    // Check whether stack is empty
+    
     if (top == NULL)
     {
         printf("\nNo recently closed tabs!\n");
         return;
     }
 
-    // Get top element
+
     temp = top;
 
-    // Create new tab node
+    
     newTab = (struct Tab *)malloc(sizeof(struct Tab));
 
     if (newTab == NULL)
@@ -253,16 +253,16 @@ void restoreTab()
         return;
     }
 
-    // Copy information from stack
+    
     newTab->id = temp->id;
     strcpy(newTab->title, temp->title);
     strcpy(newTab->url, temp->url);
 
-    // Initialize pointers
+    
     newTab->prev = NULL;
     newTab->next = NULL;
 
-    // Insert into Doubly Linked List
+    
     if (head == NULL)
     {
         head = tail = newTab;
@@ -273,14 +273,13 @@ void restoreTab()
         newTab->prev = tail;
         tail = newTab;
     }
-
-    // POP operation
+    
     top = top->next;
 
-    // Make restored tab active
+    
     current = newTab;
 
-    // Free stack node
+    
     free(temp);
 
     printf("\nTab restored successfully!\n");
@@ -291,7 +290,7 @@ void cleanup()
     struct Tab *tempTab;
     struct StackNode *tempStack;
 
-    // Free all open tabs
+    
     while (head != NULL)
     {
         tempTab = head;
@@ -302,7 +301,7 @@ void cleanup()
     tail = NULL;
     current = NULL;
 
-    // Free all recently closed tabs
+    
     while (top != NULL)
     {
         tempStack = top;
